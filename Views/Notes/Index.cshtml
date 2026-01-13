@@ -1,0 +1,54 @@
+@model IEnumerable<Noted.Models.Note>
+
+<div class="text-center">
+    <h1>Keep Everything NOTED.</h1>
+</div>
+
+<div class="notes-grid">
+    
+    <div class="note-sticker" style="background-color: #304B68; color: white; justify-content: center; align-items: center; text-align: center; overflow: hidden;">
+        
+        <div style="margin-bottom: 10px;">
+            <i data-lucide="headphones" size="24"></i>
+            <span style="font-weight: bold; font-size: 1.2rem; margin-left: 8px;">Focus Mix</span>
+        </div>
+
+        <iframe 
+            width="100%" 
+            height="180" 
+            src="https://www.youtube.com/embed/jfKfPfyJRdk?controls=1&autoplay=0" 
+            title="Lofi Girl Radio" 
+            frameborder="0" 
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
+            allowfullscreen
+            style="border-radius: 12px; box-shadow: 0 4px 6px rgba(0,0,0,0.3);">
+        </iframe>
+
+        <p style="opacity: 0.8; font-size: 0.8rem; margin-top: 10px;">beats to relax/study to ☕️</p>
+    </div>
+    
+    @foreach (var item in Model)
+    {
+        <div class="note-sticker">
+            <div class="ns-header">
+                <div class="ns-title">@item.Title</div>
+            </div>
+            
+            <div class="ns-content">
+                @item.Content
+            </div>
+            
+            <div class="ns-footer">
+                <span class="ns-date">@item.CreatedAt.ToString("MMM dd")</span>
+                <div>
+                    <a asp-action="Edit" asp-route-id="@item.Id" class="btn-icon" title="Edit">
+                        <i data-lucide="pencil" size="16"></i>
+                    </a>
+                    <a asp-action="Delete" asp-route-id="@item.Id" class="btn-icon" title="Delete">
+                        <i data-lucide="trash-2" size="16"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    }
+</div>

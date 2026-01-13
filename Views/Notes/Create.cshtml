@@ -1,0 +1,22 @@
+@model Noted.Models.Note
+
+<div class="form-container">
+    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+        <h2 style="font-family: 'Patrick Hand', cursive; color: #264653;">New Entry...</h2>
+        <a asp-action="Index" style="color: #888;"><i data-lucide="x"></i></a>
+    </div>
+
+    <form asp-action="Create">
+        <div class="mb-4">
+            <input asp-for="Title" class="input-handwritten" placeholder="Title of your thought..." />
+        </div>
+        
+        <div class="mb-4">
+            <textarea asp-for="Content" class="textarea-handwritten" rows="8" placeholder="Start writing here..."></textarea>
+        </div>
+        
+        <button type="submit" class="btn-save">
+            <i data-lucide="check"></i> Save to Journal
+        </button>
+    </form>
+</div>
